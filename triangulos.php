@@ -33,7 +33,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <style>
         body {
             font-family: Arial;
-            background: #f8f9fa;
+            background: #e3f2fd;
             text-align: center;
             margin-top: 50px;
         }
