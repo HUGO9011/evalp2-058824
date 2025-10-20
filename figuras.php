@@ -1,111 +1,137 @@
 <?php
-function calcularArea($figura, $valor1, $valor2 = 0)
-{
-    switch ($figura) {
-        case "cuadro":
-            return $valor1 * $valor1;
-        case "rectangulo":
-            return $valor1 * $valor2;
-        case "circulo":
-            return pi() * pow($valor1, 2);
-        default:
-            return 0;
-    }
-}
+session_start();
 
-function calcularVolumen($figura, $valor1)
-{
-    switch ($figura) {
-        case "cubo":
-            return pow($valor1, 3);
-        case "esfera":
-            return (4 / 3) * pi() * pow($valor1, 3);
-        default:
-            return 0;
-    }
+// Verificamos si hay sesión activa
+if (!isset($_SESSION["user"])) {
+    header("Location: index.php");
+    exit;
 }
 
 $resultado = "";
+
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $figura = $_POST["figura"];
     $valor1 = floatval($_POST["valor1"]);
     $valor2 = isset($_POST["valor2"]) ? floatval($_POST["valor2"]) : 0;
 
-    if (in_array($figura, ["cuadro", "rectangulo", "circulo"])) {
-        $resultado = "Área: " . round(calcularArea($figura, $valor1, $valor2), 2);
-    } else {
-        $resultado = "Volumen: " . round(calcularVolumen($figura, $valor1), 2);
+    switch ($figura) {
+        case "cuadrado":
+            $resultado = "Área del cuadrado: " . pow($valor1, 2) . " cm²";
+            break;
+        case "rectangulo":
+            $resultado = "Área del rectángulo: " . ($valor1 * $valor2) . " cm²";
+            break;
+        case "triangulo":
+            $resultado = "Área del triángulo: " . ($valor1 * $valor2 / 2) . " cm²";
+            break;
+        case "circulo":
+            $resultado = "Área del círculo: " . round(pi() * pow($valor1, 2), 2) . " cm²";
+            break;
+        case "cubo":
+            $resultado = "Volumen del cubo: " . pow($valor1, 3) . " cm³";
+            break;
+        case "esfera":
+            $resultado = "Volumen de la esfera: " . round((4 / 3) * pi() * pow($valor1, 3), 2) . " cm³";
+            break;
+        case "cilindro":
+            $resultado = "Volumen del cilindro: " . round(pi() * pow($valor1, 2) * $valor2, 2) . " cm³";
+            break;
+        default:
+            $resultado = "Figura no válida";
     }
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
-    <title>Figuras - Evaluación 2</title>
+    <title>Ejercicio 2 - Figuras geométricas</title>
     <style>
         body {
-            font-family: Arial;
-            background: #f5f6fa;
+            font-family: Arial, sans-serif;
+            background-color: #eef1f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            width: 400px;
             text-align: center;
-            margin-top: 50px;
         }
 
         select,
-        input,
-        button {
+        input {
+            width: 80%;
             padding: 8px;
-            margin: 8px;
+            margin: 8px 0;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
         }
 
         .resultado {
-            font-weight: bold;
             margin-top: 15px;
+            font-weight: bold;
             color: #333;
+        }
+
+        .volver {
+            display: block;
+            margin-top: 20px;
+            color: #4CAF50;
+            text-decoration: none;
         }
     </style>
 </head>
 
 <body>
-    <h2>Cálculo de Figuras</h2>
-    <p>Carnet: 058824</p>
 
-    <form method="POST">
-        <label>Figura:</label>
-        <select name="figura" required onchange="toggleCampos()">
-            <option value="">Seleccione...</option>
-            <option value="cuadro">Cuadro</option>
-            <option value="rectangulo">Rectángulo</option>
-            <option value="circulo">Círculo</option>
-            <option value="cubo">Cubo</option>
-            <option value="esfera">Esfera</option>
-            <option value="triangulo">Triángulo</option>
-        </select><br>
+    <div class="container">
+        <h2>Ejercicio 2: Figuras Geométricas</h2>
+        <form method="POST">
+            <label>Selecciona una figura:</label><br>
+            <select name="figura" required>
+                <option value="">-- Elegir figura --</option>
+                <option value="cuadrado">Cuadrado</option>
+                <option value="rectangulo">Rectángulo</option>
+                <option value="triangulo">Triángulo</option>
+                <option value="circulo">Círculo</option>
+                <option value="cubo">Cubo</option>
+                <option value="esfera">Esfera</option>
+                <option value="cilindro">Cilindro</option>
+            </select><br>
 
-        <label>Valor 1:</label>
-        <input type="number" step="0.01" name="valor1" required><br>
+            <input type="number" name="valor1" step="any" placeholder="Valor 1 (base o radio)" required><br>
+            <input type="number" name="valor2" step="any" placeholder="Valor 2 (altura o lado)"><br>
 
-        <div id="valor2campo">
-            <label>Valor 2:</label>
-            <input type="number" step="0.01" name="valor2">
-        </div>
+            <button type="submit">Calcular</button>
+        </form>
 
-        <button type="submit">Calcular</button>
-    </form>
+        <?php if ($resultado): ?>
+            <p class="resultado"><?= htmlspecialchars($resultado) ?></p>
+        <?php endif; ?>
 
-    <?php if ($resultado): ?>
-        <p class="resultado"><?= $resultado ?></p>
-    <?php endif; ?>
+        <a class="volver" href="dashboard.php">⬅ Volver al menú</a>
+    </div>
 
-    <script>
-        function toggleCampos() {
-            const figura = document.querySelector('select[name="figura"]').value;
-            const campo2 = document.getElementById('valor2campo');
-            campo2.style.display = (figura === "rectangulo") ? "block" : "none";
-        }
-        toggleCampos();
-    </script>
 </body>
 
 </html>
