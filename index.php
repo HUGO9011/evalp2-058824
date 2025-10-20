@@ -25,32 +25,49 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <head>
     <meta charset="UTF-8">
-    <title>Login - Evaluación 2</title>
+    <title>Login</title>
     <style>
         body {
             font-family: Arial, sans-serif;
-            background-color: #f5f6fa;
+            background-color: #f0f2f5;
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
+            margin: 0;
         }
 
         .login-box {
             background: white;
-            padding: 30px 40px;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 40px 50px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
             text-align: center;
-            width: 320px;
+            width: 400px;
+        }
+
+        .login-box img {
+            width: 200px;
+            /* Imagen grande */
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            border: 3px solid #4CAF50;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
         }
 
         input {
             width: 100%;
-            padding: 8px;
+            padding: 10px;
             margin: 8px 0;
             border: 1px solid #ccc;
             border-radius: 6px;
+            font-size: 15px;
         }
 
         button {
@@ -61,6 +78,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             border-radius: 8px;
             cursor: pointer;
             margin-top: 10px;
+            font-size: 15px;
+            width: 100%;
         }
 
         button:hover {
@@ -76,14 +95,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <body>
     <div class="login-box">
+        <img src="figu.png" alt="Login">
         <h2>Iniciar sesión</h2>
-        <p>Evaluación práctica #2 - Carnet <strong>058824</strong></p>
 
         <form method="POST">
-            <label>Usuario:</label><br>
-            <input type="text" name="user" required><br>
-            <label>Contraseña:</label><br>
-            <input type="password" name="pass" required><br>
+            <input type="text" name="user" placeholder="Usuario" required><br>
+            <input type="password" name="pass" placeholder="Contraseña" required><br>
             <button type="submit">Entrar</button>
         </form>
 
