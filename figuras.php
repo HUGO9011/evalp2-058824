@@ -80,6 +80,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <option value="circulo">Círculo</option>
             <option value="cubo">Cubo</option>
             <option value="esfera">Esfera</option>
+            <option value="triangulo">Triángulo</option>
         </select><br>
 
         <label>Valor 1:</label>
