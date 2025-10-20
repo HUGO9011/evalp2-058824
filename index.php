@@ -1,5 +1,7 @@
 <?php
 session_start();
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
 
 $usuario = "admin";
 $contrasena = "1234";
@@ -12,7 +14,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if ($user === $usuario && $pass === $contrasena) {
         $_SESSION["user"] = $user;
         header("Location: dashboard.php");
-        exit;
+        exit();
     } else {
         $error = "Usuario o contraseña incorrectos";
     }
@@ -36,16 +38,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         .login-box {
             background: white;
-            padding: 20px 40px;
+            padding: 30px 40px;
             border-radius: 12px;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
             text-align: center;
+            width: 320px;
         }
 
         input {
             width: 100%;
             padding: 8px;
             margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
         }
 
         button {
@@ -55,6 +60,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             padding: 10px 20px;
             border-radius: 8px;
             cursor: pointer;
+            margin-top: 10px;
         }
 
         button:hover {
@@ -71,7 +77,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <body>
     <div class="login-box">
         <h2>Iniciar sesión</h2>
-        <p>Evaluación práctica #2 - Carnet 058824</p>
+        <p>Evaluación práctica #2 - Carnet <strong>058824</strong></p>
 
         <form method="POST">
             <label>Usuario:</label><br>
@@ -82,10 +88,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         </form>
 
         <?php if ($error): ?>
-            <p class="error"><?= $error ?></p>
+            <p class="error"><?= htmlspecialchars($error) ?></p>
         <?php endif; ?>
     </div>
 </body>
 
 </html>
-v
